@@ -24,9 +24,11 @@ export class AppComponent {
   private readonly seoService = inject(SeoService);
   private readonly urlTrackerService = inject(UrlTrackerService);
   private readonly loadingService = inject(LoadingService);
-  private readonly consentService = inject(ConsentService);
 
   constructor() {
+    // Created with the app, not with the first page that reads it: creating
+    // the service restores the stored consent.
+    inject(ConsentService);
     this.seoService.start();
 
     const loading = this.loadingService.getLoadingState();

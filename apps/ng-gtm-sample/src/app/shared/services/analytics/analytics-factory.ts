@@ -24,37 +24,37 @@ export class AnalyticsEventTrackerFactory {
   public createEvent(eventName: string): AnalyticsEventTracker {
     switch (eventName) {
       case 'add_to_cart':
-        return new AddToCartEventTracker(eventName);
+        return new AddToCartEventTracker();
       case 'remove_from_cart':
-        return new RemoveFromCartEventTracker(eventName);
+        return new RemoveFromCartEventTracker();
       case 'view_promotion':
-        return new ViewPromotionEventTracker(eventName);
+        return new ViewPromotionEventTracker();
       case 'select_promotion':
-        return new SelectPromotionEventTracker(eventName);
+        return new SelectPromotionEventTracker();
       case 'view_item_list':
-        return new ViewItemListEventTracker(eventName);
+        return new ViewItemListEventTracker();
       case 'view_item':
-        return new ViewItemEventTracker(eventName);
+        return new ViewItemEventTracker();
       case 'view_cart':
-        return new ViewCartEventTracker(eventName);
+        return new ViewCartEventTracker();
       case 'add_shipping_info':
-        return new AddShippingInfoEventTracker(eventName);
+        return new AddShippingInfoEventTracker();
       case 'add_payment_info':
-        return new AddPaymentInfoEventTracker(eventName);
+        return new AddPaymentInfoEventTracker();
       case 'purchase':
-        return new PurchaseEventTracker(eventName);
+        return new PurchaseEventTracker();
       case 'refund':
-        return new RefundEventTracker(eventName);
+        return new RefundEventTracker();
       case 'login':
-        return new LoginEventTracker(eventName);
+        return new LoginEventTracker();
       case 'page_view':
-        return new PageViewEventTracker(eventName);
+        return new PageViewEventTracker();
       case 'select_item':
-        return new SelectItemEventTracker(eventName);
+        return new SelectItemEventTracker();
       case 'begin_checkout':
-        return new BeginCheckoutEventTracker(eventName);
+        return new BeginCheckoutEventTracker();
       case 'search':
-        return new SearchEventTracker(eventName);
+        return new SearchEventTracker();
       default:
         throw new Error('Invalid event type');
     }

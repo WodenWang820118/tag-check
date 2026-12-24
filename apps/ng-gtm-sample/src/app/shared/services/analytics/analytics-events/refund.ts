@@ -5,10 +5,6 @@ import {
 import { Order } from '../../../models/order.model';
 
 export class RefundEventTracker implements AnalyticsEventTracker<Order[]> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   // NOTE: The transaction ID should match the one used in the purchase event
   getProcessedData(rawEventData: Order[]): ProcessedAnalyticsEvent | undefined {
     if (!rawEventData.length) return;

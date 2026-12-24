@@ -5,10 +5,6 @@ import {
 import { Destination } from '../../../models/destination.model';
 
 export class ViewItemEventTracker implements AnalyticsEventTracker<Destination> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(
     rawEventData: Destination
   ): ProcessedAnalyticsEvent | undefined {

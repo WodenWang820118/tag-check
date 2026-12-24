@@ -22,7 +22,6 @@ export class AuthService {
   private readonly firebaseAuth = inject(FIREBASE_AUTH);
   private readonly destroyRef = inject(DestroyRef);
   private readonly user = signal<User | undefined>(undefined);
-  private readonly user$ = computed(() => this.user());
   private readonly isLoggedIn$ = computed(() => Boolean(this.user()));
 
   constructor(
