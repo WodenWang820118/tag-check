@@ -160,6 +160,14 @@ module that provides any other: a second provider creates a second instance.
   Functions passed to `page.evaluate` or `evaluateOnNewDocument` are compiled
   with swc helpers that do not exist in the page, so pass source strings.
   Raising the target breaks TypeORM entity initialization.
+- NestJS 12 packages are ESM only. The backend bundle stays CommonJS and loads
+  them with `require()`, which Node.js 24 supports.
+- Two versions in `package.json` follow another package. `fastify` is the exact
+  version `@nestjs/platform-fastify` pins: a second copy breaks the plugin
+  types in `main.ts`. `puppeteer` stays on the major version of the
+  `puppeteer-core` that `puppeteer-chromium-resolver` depends on: a run launches
+  that copy, while the specs launch `puppeteer`. Puppeteer 26 also makes
+  `click()` throw on a covered element, which changes how recordings replay.
 - The Angular apps set `html { font-size: 62.5% }` (1rem = 10px,
   `libs/shared-styles/src/styles/_global.scss`). Tailwind's rem scale
   renders at 62.5% of its documented size, so `text-sm` is 8.75px. Size
