@@ -6,10 +6,6 @@ import {
 export class PageViewEventTracker implements AnalyticsEventTracker<
   Record<string, unknown>
 > {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(
     rawEventData: Record<string, unknown>
   ): ProcessedAnalyticsEvent {

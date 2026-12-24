@@ -5,10 +5,6 @@ import {
 import { Destination } from '../../../models/destination.model';
 
 export class SelectPromotionEventTracker implements AnalyticsEventTracker<Destination> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(
     eventData: Destination
   ): ProcessedAnalyticsEvent | undefined {

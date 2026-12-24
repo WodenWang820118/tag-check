@@ -9,10 +9,6 @@ type ViewItemListEventData = {
 };
 
 export class ViewItemListEventTracker implements AnalyticsEventTracker<ViewItemListEventData> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(
     rawEventData: ViewItemListEventData
   ): ProcessedAnalyticsEvent | undefined {

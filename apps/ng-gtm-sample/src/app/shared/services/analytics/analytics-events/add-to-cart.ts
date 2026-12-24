@@ -5,10 +5,6 @@ import {
 } from '../../../models/analytics-event-tracker.model';
 
 export class AddToCartEventTracker implements AnalyticsEventTracker<Order[]> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(rawEventData: Order[]): ProcessedAnalyticsEvent | undefined {
     if (!rawEventData) return;
     const event = {

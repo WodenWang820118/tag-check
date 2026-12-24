@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERCEL_CLI: vercel@62.4.0
+  VERCEL_CLI: vercel@69.8.0
   VERCEL_TEAM: wodenwang820118s-projects
 
 jobs:
@@ -50,7 +50,7 @@ jobs:
         if: env.HAS_VERCEL_TOKEN == 'true'
         uses: actions/setup-node@v4
         with:
-          node-version: '24.x'
+          node-version: '26.x'
       - name: Setup pnpm
         if: env.HAS_VERCEL_TOKEN == 'true'
         uses: ./.github/actions/setup-pnpm
@@ -84,7 +84,7 @@ jobs:
       - name: Setup Node
         uses: actions/setup-node@v4
         with:
-          node-version: '24.x'
+          node-version: '26.x'
       - name: Setup pnpm
         uses: ./.github/actions/setup-pnpm
       - name: Install dependencies
@@ -93,9 +93,8 @@ jobs:
         run: npx --yes "$VERCEL_CLI" link --yes --team "$VERCEL_TEAM" --project "$VERCEL_PROJECT" --token "${{ secrets.VERCEL_TOKEN }}"
       - name: Pull preview settings
         run: npx --yes "$VERCEL_CLI" pull --yes --environment=preview --token "${{ secrets.VERCEL_TOKEN }}"
-      # Dependencies are already installed. A project's own install command
-      # can clash with the runner: the Storybook project's
-      # `npm install -g pnpm` fails because corepack already provides pnpm.
+      # Dependencies are already installed, so replace a project's own install
+      # command, such as the Storybook project's `npm install -g pnpm`.
       - name: Use the workspace install
         run: |
           node -e "
