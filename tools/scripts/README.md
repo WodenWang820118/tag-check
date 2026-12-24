@@ -19,7 +19,7 @@ separate spec would only duplicate the public workflow coverage.
 
 ## Execution Constraints
 
-These scripts are expected to run through Node 24's native TypeScript support
+These scripts are expected to run through Node 26's native TypeScript support
 without extra runtime flags.
 
 - Keep script syntax erasable by Node. Do not introduce TypeScript-only runtime

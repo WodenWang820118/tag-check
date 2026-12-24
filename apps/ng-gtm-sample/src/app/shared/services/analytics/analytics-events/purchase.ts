@@ -6,10 +6,6 @@ import {
 import { v4 as uuidv4 } from 'uuid';
 
 export class PurchaseEventTracker implements AnalyticsEventTracker<Order[]> {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(rawEventData: Order[]): ProcessedAnalyticsEvent | undefined {
     if (!rawEventData.length) return;
     const event = {

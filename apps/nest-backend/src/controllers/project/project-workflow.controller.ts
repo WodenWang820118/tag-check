@@ -1,4 +1,4 @@
-import { ApiBody, ApiOperation, ApiQuery } from '@nestjs/swagger';
+import { ApiBody, ApiOperation, ApiParam } from '@nestjs/swagger';
 import { Body, Controller, Get, Param, Post } from '@nestjs/common';
 import { ProjectWorkFlowControllerService } from './project-workflow-controller.service';
 import { CreateProjectDto } from '../../shared';
@@ -19,7 +19,7 @@ export class ProjectWorkFlowController {
     description: `This endpoint sets and creates a project folder for the application.
       Note the project folder could be created after root folder is set.`
   })
-  @ApiQuery({
+  @ApiParam({
     name: 'projectSlug',
     description: 'The name of the project to which the event belongs.'
   })

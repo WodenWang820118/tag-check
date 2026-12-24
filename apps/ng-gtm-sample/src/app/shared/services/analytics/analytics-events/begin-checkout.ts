@@ -7,10 +7,6 @@ import {
 export class BeginCheckoutEventTracker implements AnalyticsEventTracker<
   Order[]
 > {
-  constructor(private readonly eventName: string) {
-    this.eventName = eventName;
-  }
-
   getProcessedData(rawEventData: Order[]): ProcessedAnalyticsEvent | undefined {
     if (!rawEventData.length) return;
     const event = {

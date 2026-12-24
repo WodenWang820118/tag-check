@@ -9,8 +9,6 @@ const promotions: string[] = [];
 export class ViewPromotionEventTracker implements AnalyticsEventTracker<Destination> {
   item_id = '';
 
-  constructor(private readonly eventName: string) {}
-
   private isPromotionTracked(newPromotion: {
     ecommerce: { items: { item_id: string }[] };
   }): boolean {

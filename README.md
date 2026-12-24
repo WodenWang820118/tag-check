@@ -132,14 +132,14 @@ flowchart LR
 
 This repository pins its toolchain in `package.json`:
 
-- `Node.js 24.x`
-- `pnpm 12.14.0` via Corepack (the `packageManager` field)
+- `Node.js 26.x`
+- `pnpm 12.30.1` (the `packageManager` field; any installed pnpm 10 or later
+  switches to this version by itself)
 
 Recommended setup:
 
 ```bash
-corepack enable
-corepack install
+npm install --global pnpm
 pnpm install
 ```
 
