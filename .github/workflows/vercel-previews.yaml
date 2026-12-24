@@ -27,7 +27,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  VERCEL_CLI: vercel@62.4.0
+  VERCEL_CLI: vercel@69.8.0
   VERCEL_TEAM: wodenwang820118s-projects
 
 jobs:
