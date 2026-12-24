@@ -161,7 +161,7 @@ module that provides any other: a second provider creates a second instance.
   with swc helpers that do not exist in the page, so pass source strings.
   Raising the target breaks TypeORM entity initialization.
 - NestJS 12 packages are ESM only. The backend bundle stays CommonJS and loads
-  them with `require()`, which Node.js 24 supports.
+  them with `require()`, which Node.js 26 supports.
 - Two versions in `package.json` follow another package. `fastify` is the exact
   version `@nestjs/platform-fastify` pins: a second copy breaks the plugin
   types in `main.ts`. `puppeteer` stays on the major version of the
